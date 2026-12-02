@@ -4,7 +4,7 @@
   --line: #2a2a26;
   --text: #f3f1ea;
   --muted: #8d8a7f;
-  --yellow: #f2b705;
+  --accent: #22d3ee;
   --red: #e5533a;
   --green: #3fb26f;
 }
@@ -27,7 +27,7 @@ body {
   padding: 26px 24px 22px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 0%, rgba(242, 183, 5, 0.12), transparent 45%),
+    radial-gradient(circle at 15% 0%, rgba(34, 211, 238,0.12), transparent 45%),
     var(--bg);
   color: var(--text);
   font: 400 16px/1.4 "Barlow", system-ui, sans-serif;
@@ -40,7 +40,7 @@ body::before {
   left: 0;
   right: 0;
   height: 6px;
-  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #121211 14px 28px);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, #121211 14px 28px);
 }
 
 h1 {
@@ -69,7 +69,7 @@ h2 {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: var(--yellow);
+  background: var(--accent);
   color: #121211;
   font: 700 22px/1 "Barlow Condensed", sans-serif;
 }
@@ -165,7 +165,7 @@ h2 {
   border-radius: 22px;
   background: linear-gradient(#242421, #1b1b19);
   box-shadow: 0 6px 0 #0a0a09;
-  color: var(--yellow);
+  color: var(--accent);
   font: 700 clamp(26px, 5vw, 42px) / 1 "Barlow Condensed", sans-serif;
   cursor: pointer;
   touch-action: none;
@@ -174,14 +174,14 @@ h2 {
 }
 
 .key:hover {
-  border-color: var(--yellow);
+  border-color: var(--accent);
 }
 
 .key:active,
 .key.active {
   transform: translateY(5px);
-  border-color: var(--yellow);
-  box-shadow: 0 1px 0 #0a0a09, 0 0 24px rgba(242, 183, 5, 0.45);
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 #0a0a09, 0 0 24px rgba(34, 211, 238, 0.45);
 }
 
 .up {
@@ -252,7 +252,7 @@ h2 {
 }
 
 .btn.primary {
-  background: var(--yellow);
+  background: var(--accent);
   color: #121211;
 }
 
@@ -289,7 +289,7 @@ h2 {
 }
 
 .last strong {
-  color: var(--yellow);
+  color: var(--accent);
   font: 700 46px/1 "Barlow Condensed", sans-serif;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -377,7 +377,7 @@ h2 {
 }
 
 .login-card input:focus {
-  border-color: var(--yellow);
+  border-color: var(--accent);
   outline: none;
 }
 
