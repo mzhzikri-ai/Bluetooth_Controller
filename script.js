@@ -1,5 +1,5 @@
-const USERNAME = "admin";
-const PASSWORD = "robot123";
+const USERNAME = "AdminKeren";
+const PASSWORD = "12345";
 
 const SERVICE = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 const WRITE = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
@@ -168,7 +168,7 @@ function press(cmd) {
 }
 
 function release(cmd) {
-  if (!held.has(cmd)) return;
+  if (!held.has(cmd)) return; 
   held.delete(cmd);
   keys[cmd].classList.remove("active");
   if (cmd !== "S" && isConnected()) send("S");
