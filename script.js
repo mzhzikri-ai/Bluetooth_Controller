@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 const USERNAME = "AdminKeren";
 const PASSWORD = "12345";
+=======
+const USERNAME = "Boss";
+const PASSWORD = "robot123";
+>>>>>>> 97155e7b74acd452f3cd98032c3046beee90bccd
 
 const SERVICE = "6e400001-b5a3-f393-e0a9-e50e24dcca9e";
 const WRITE = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
@@ -32,6 +37,7 @@ const chipText = document.getElementById("chipText");
 const connText = document.getElementById("connText");
 const connectBtn = document.getElementById("connectBtn");
 const disconnectBtn = document.getElementById("disconnectBtn");
+const reconnectBtn = document.getElementById("reconnectBtn");
 const lastName = document.getElementById("lastName");
 const lastCode = document.getElementById("lastCode");
 const logBox = document.getElementById("log");
@@ -100,11 +106,34 @@ function onDisconnected() {
   clearHeld();
   setConnected(false);
   if (manualDisconnect) {
+    reconnectBtn.hidden = true;
     log("Koneksi diputus.");
   } else {
+    reconnectBtn.hidden = false;
     log("Koneksi terputus tiba-tiba. Robot dihentikan.", "error");
   }
   manualDisconnect = false;
+}
+
+async function openGatt() {
+  const server = await device.gatt.connect();
+  const service = await server.getPrimaryService(SERVICE);
+  writeChar = await service.getCharacteristic(WRITE);
+  setConnected(true, device.name);
+  reconnectBtn.hidden = true;
+}
+
+async function reconnect() {
+  if (!device) return;
+  reconnectBtn.disabled = true;
+  log("Mencoba menghubungkan ulang...");
+  try {
+    await openGatt();
+    log("Terhubung kembali ke " + device.name + ".", "ok");
+  } catch (err) {
+    log(errorText(err), "error");
+  }
+  reconnectBtn.disabled = false;
 }
 
 async function connect() {
@@ -120,17 +149,13 @@ async function connect() {
       optionalServices: [SERVICE],
     });
     device.addEventListener("gattserverdisconnected", onDisconnected);
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(SERVICE);
-    writeChar = await service.getCharacteristic(WRITE);
-    setConnected(true, device.name);
+    await openGatt();
     log("Terhubung ke " + device.name + ".", "ok");
   } catch (err) {
     connectBtn.disabled = false;
     log(errorText(err), "error");
   }
 }
-
 function send(cmd) {
   if (!isConnected()) {
     log("Perintah " + cmd + " ditolak: belum terhubung.", "error");
@@ -201,6 +226,7 @@ window.addEventListener("blur", () => [...held].forEach(release));
 
 pad.addEventListener("contextmenu", (e) => e.preventDefault());
 connectBtn.addEventListener("click", connect);
+reconnectBtn.addEventListener("click", reconnect);
 disconnectBtn.addEventListener("click", disconnect);
 
 clearBtn.addEventListener("click", () => {
