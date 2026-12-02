@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controller Transporter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="login" id="loginView">
+<form class="card login-card" id="loginForm">
+<div class="mark big">RT</div>
+<h1>Controller Transporter</h1>
+<p class="sub">Masuk untuk mengendalikan robot.</p>
+<label for="userInput">Username</label>
+<input id="userInput" type="text" autocomplete="username" required>
+<label for="passInput">Password</label>
+<input id="passInput" type="password" autocomplete="current-password" required>
+<button class="btn primary" type="submit">Masuk</button>
+<p class="login-msg" id="loginMsg"></p>
+</form>
+</section>
+
+<main class="app" id="appView" hidden>
+<header class="top">
+<div class="brand">
+<div class="mark">RT</div>
+<h1>Controller Transporter</h1>
+</div>
+<div class="actions">
+<div class="chip" id="chip">
+<span class="dot"></span>
+<span id="chipText">Terputus</span>
+</div>
+<button class="btn ghost" id="logoutBtn">Logout</button>
+</div>
+</header>
+<div class="grid">
+<section class="card pad-card">
+<div class="pad" id="pad">
+<button class="key up" data-cmd="F" aria-label="Maju">▲</button>
+<button class="key left" data-cmd="L" aria-label="Kiri">◀</button>
+<button class="key stop" data-cmd="S">STOP</button>
+<button class="key right" data-cmd="R" aria-label="Kanan">▶</button>
+<button class="key down" data-cmd="B" aria-label="Mundur">▼</button>
+</div>
+<p class="hint">Bisa juga pakai tombol panah. Spasi untuk Stop.</p>
+</section>
+<div class="col">
+<section class="card">
+<h2>micro:bit</h2>
+<p class="sub" id="connText">Belum terhubung</p>
+<div class="btns">
+<button class="btn primary" id="connectBtn">Connect micro:bit</button>
+<button class="btn ghost" id="disconnectBtn" disabled>Disconnect</button>
+</div>
+</section>
+<section class="card">
+<span class="label">Perintah terakhir</span>
+<div class="last">
+<strong id="lastName">-</strong>
+<em id="lastCode"></em>
+</div>
+</section>
+<section class="card logbox">
+<div class="log-head">
+<h2>Aktivitas</h2>
+<button class="btn ghost small" id="clearBtn">Hapus</button>
+</div>
+<div class="log" id="log"></div>
+</section>
+</div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
